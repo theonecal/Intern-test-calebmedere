@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: kintric-course-assistant
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    plan: free
+    envVars:
+      - key: LLM_PROVIDER
+        value: offline
+      - key: PYTHONUNBUFFERED
+        value: "1"

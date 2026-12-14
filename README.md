@@ -43,7 +43,11 @@ docker build -t course-assistant .
 docker run --rm -p 8000:8000 -e PORT=8000 course-assistant
 ```
 
-Open `http://localhost:8000` for the container. For internet access, deploy the container to a public web host with HTTPS.
+Open `http://localhost:8000` for the container. For public internet access, deploy with Render:
+
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/theonecal/Intern-test-calebmedere)
+
+The repository includes `render.yaml`, which creates a Docker web service and sets safe offline mode by default.
 
 The web interface includes:
 
