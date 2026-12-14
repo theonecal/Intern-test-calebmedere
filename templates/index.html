@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f4ec">
+    <title>Course Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">DL</span>
+        <div>
+          <strong>Data Literacy</strong>
+          <span>Course Assistant</span>
+        </div>
+      </div>
+      <span class="guide-badge">Guide §1–§6</span>
+    </header>
+
+    <main class="workspace">
+      <section class="chat-panel" aria-labelledby="chat-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Learner help</p>
+            <h1 id="chat-heading">Ask about the course</h1>
+          </div>
+          <label class="model-toggle">
+            <input id="ai-toggle" type="checkbox">
+            <span>Use AI model</span>
+          </label>
+        </div>
+
+        <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Conversation">
+          <article class="message assistant-message">
+            <span class="message-author">Course assistant</span>
+            <p>I can answer questions from the course guide and point you to the relevant section.</p>
+          </article>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <label for="question">Your question</label>
+          <div class="chat-input-row">
+            <textarea id="question" name="question" rows="2" maxlength="500" placeholder="For example: What is the quiz pass mark?"></textarea>
+            <button type="submit" class="primary-button">Send</button>
+          </div>
+          <p id="chat-status" class="form-status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <aside class="tools-panel" aria-label="Learner tools">
+        <section class="tool-section" aria-labelledby="deadline-heading">
+          <div class="tool-heading">
+            <p class="eyebrow">Access</p>
+            <h2 id="deadline-heading">Deadline check</h2>
+          </div>
+          <form id="deadline-form">
+            <label for="enrolled">Enrolment date</label>
+            <input id="enrolled" name="enrolled" type="date" required>
+            <label class="check-row">
+              <input id="extension-used" name="extension-used" type="checkbox">
+              <span>One extension already used</span>
+            </label>
+            <button type="submit" class="secondary-button">Check access</button>
+            <p id="deadline-result" class="tool-result" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="tool-section" aria-labelledby="progress-heading">
+          <div class="tool-heading">
+            <p class="eyebrow">Certificate</p>
+            <h2 id="progress-heading">Completion check</h2>
+          </div>
+          <form id="progress-form">
+            <label for="quizzes-passed">Quizzes passed</label>
+            <input id="quizzes-passed" name="quizzes-passed" type="number" min="0" max="6" step="1" value="0" required>
+            <label class="check-row">
+              <input id="project-passed" name="project-passed" type="checkbox">
+              <span>Final project passed</span>
+            </label>
+            <button type="submit" class="secondary-button">Check progress</button>
+            <p id="progress-result" class="tool-result" aria-live="polite"></p>
+          </form>
+        </section>
+      </aside>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

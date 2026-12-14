@@ -26,6 +26,32 @@ A command-line assistant that answers learner questions using only the course gu
    python evaluate.py --offline
    ```
 
+## Web interface
+
+Start the responsive web application:
+
+```powershell
+python app.py
+```
+
+Open `http://localhost:5000`. The server binds to `0.0.0.0`, so it can be exposed through a LAN or container host.
+
+Run as a container:
+
+```powershell
+docker build -t course-assistant .
+docker run --rm -p 8000:8000 -e PORT=8000 course-assistant
+```
+
+Open `http://localhost:8000` for the container. For internet access, deploy the container to a public web host with HTTPS.
+
+The web interface includes:
+
+- A chat view with optional AI mode
+- A 14-day access deadline check
+- A certificate progress check
+- Keyboard submission and accessible live status text
+
 ## Gemini CLI or local model
 
 For Gemini CLI, copy `.env.example` to `.env` and set:
@@ -73,7 +99,7 @@ The guide is short enough that vector search would add complexity without improv
 
 ## Evaluation
 
-The fixed question set has 22 cases, including 8 known refusals. Current evidence: 27 unit tests pass and the offline evaluation scores 22/22, with zero wrong answers. Run `python evaluate.py --offline` and `python evaluate.py` for model mode. The report is written to `eval_results.txt`.
+The fixed question set has 22 cases, including 8 known refusals. Current evidence: 33 tests pass, including web endpoint coverage, and the offline evaluation scores 22/22, with zero wrong answers. Run `python evaluate.py --offline` and `python evaluate.py` for model mode. The report is written to `eval_results.txt`.
 
 ## Limitations
 
