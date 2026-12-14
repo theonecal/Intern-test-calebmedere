@@ -56,6 +56,15 @@ python assistant.py --enrolled 2026-10-05 --extension-used "Can I get more time?
 
 Dates are calculated by code, never by the model.
 
+## Bonus: certificate progress summary
+
+```powershell
+python assistant.py --quizzes-passed 4 "How do I become eligible for a certificate?"
+python assistant.py --quizzes-passed 6 --project-passed "When will my certificate arrive?"
+```
+
+This second learner support feature uses only the supplied quiz count and project status. It reports the remaining certificate requirements and never estimates grades or invents learner data.
+
 ## How it works
 
 Question -> known-out-of-scope guard -> language model grounded by the whole guide -> JSON and section validator -> offline guide fallback.
@@ -64,7 +73,7 @@ The guide is short enough that vector search would add complexity without improv
 
 ## Evaluation
 
-The fixed question set has 22 cases, including 8 known refusals. Current evidence: 24 unit tests pass and the offline evaluation scores 22/22, with zero wrong answers. Run `python evaluate.py --offline` and `python evaluate.py` for model mode. The report is written to `eval_results.txt`.
+The fixed question set has 22 cases, including 8 known refusals. Current evidence: 27 unit tests pass and the offline evaluation scores 22/22, with zero wrong answers. Run `python evaluate.py --offline` and `python evaluate.py` for model mode. The report is written to `eval_results.txt`.
 
 ## Limitations
 

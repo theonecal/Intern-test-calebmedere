@@ -12,6 +12,7 @@ from dotenv import load_dotenv
 
 from course_guide import GUIDE
 from deadline import access_status
+from learner_progress import certificate_status
 from retrieval import best_sections, out_of_scope_topic
 
 load_dotenv()
@@ -227,6 +228,8 @@ def main():
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--enrolled")
     parser.add_argument("--extension-used", action="store_true")
+    parser.add_argument("--quizzes-passed", type=int)
+    parser.add_argument("--project-passed", action="store_true")
     args = parser.parse_args()
 
     if args.enrolled:
@@ -236,6 +239,13 @@ def main():
             print("\n" + status["message"])
         except ValueError as error:
             sys.exit(f"Problem with --enrolled: {error} (use the format YYYY-MM-DD)")
+
+    if args.quizzes_passed is not None:
+        try:
+            progress = certificate_status(args.quizzes_passed, args.project_passed)
+            print("\n" + progress["message"])
+        except (TypeError, ValueError) as error:
+            sys.exit(f"Problem with --quizzes-passed: {error}")
 
     if args.question:
         show(answer(" ".join(args.question), offline=args.offline))

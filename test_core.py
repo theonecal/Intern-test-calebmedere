@@ -4,6 +4,7 @@ import pytest
 
 import assistant
 from deadline import access_status
+from learner_progress import certificate_status
 from retrieval import best_sections, out_of_scope_topic
 
 
@@ -36,6 +37,26 @@ def test_access_ended_cannot_extend():
 def test_future_enrolment_rejected():
     with pytest.raises(ValueError):
         access_status(date(2027, 1, 1), today=date(2026, 12, 1))
+
+
+def test_certificate_status_lists_remaining_quizzes_and_project():
+    status = certificate_status(4)
+    assert status["level"] == "in_progress"
+    assert status["quizzes_remaining"] == 2
+    assert "2 more quizzes" in status["message"]
+    assert "final project" in status["message"]
+
+
+def test_certificate_status_is_eligible_after_all_requirements():
+    status = certificate_status(6, project_passed=True)
+    assert status["level"] == "eligible"
+    assert "5 working days" in status["message"]
+    assert "do not expire" in status["message"]
+
+
+def test_certificate_status_rejects_invalid_quiz_count():
+    with pytest.raises(ValueError):
+        certificate_status(7)
 
 
 @pytest.mark.parametrize(

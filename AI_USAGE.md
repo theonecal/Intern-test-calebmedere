@@ -38,6 +38,7 @@
 ## What I wrote or changed by hand
 
 - The 14-day access warning and its 12-week plus optional 4-week logic.
+- The certificate-progress summary based on the learner's supplied quiz count and project status.
 - The 70% quiz, 60% project, 5-day certificate, and other guide facts.
 - The guard patterns for price, refunds, university credit, mentor names, general knowledge, and unsupported device questions.
 - The expected 22-question evaluation cases and the pass/fail classification.
